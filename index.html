@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yousef Said | تصميم مواقع ومتاجر إلكترونية</title>
 <meta name="description" content="Yousef Said، مصمم مواقع ومتاجر إلكترونية ومنيوهات مطاعم. شوف أعمالي وكلمني واتساب لطلب موقعك.">
- <meta property="og:title" content="Yousef Said | Web Developer">
+<meta property="og:title" content="Yousef Said | Web Developer">
 <meta property="og:description" content="تصميم مواقع ومتاجر إلكترونية ومنيوهات مطاعم بطلب واتساب">
 <meta property="og:image" content="https://mmtn8w46j5-netizen.github.io/yousef-portfolio/me.jpg">
 <meta property="og:url" content="https://mmtn8w46j5-netizen.github.io/yousef-portfolio/">
 <meta property="og:type" content="website">
- <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',Arial}
 body{background:#0b1220;color:#eef2f7;overflow-x:hidden}
@@ -33,10 +33,9 @@ h1 span{color:#14b8a6}
 .btn2{background:transparent;color:#fff;border:2px solid #475569}
 .btn2:hover{border-color:#d6c7a8;color:#d6c7a8;box-shadow:none}
 
-/* الصورة بتتحرك لوحدها */
-.stage{position:relative;width:380px;height:480px;transform-style:preserve-3d;animation:sway 7s ease-in-out infinite}
+.stage{position:relative;width:380px;height:480px;transform-style:preserve-3d;animation:sway 7s ease-in-out infinite;will-change:transform}
 @keyframes sway{
- 0%,100%{transform:rotateY(-14deg) rotateX(5deg) translateY(0)}
+0%,100%{transform:rotateY(-14deg) rotateX(5deg)}
 25%{transform:rotateY(0deg) rotateX(-4deg)}
 50%{transform:rotateY(14deg) rotateX(5deg)}
 75%{transform:rotateY(0deg) rotateX(8deg)}
@@ -55,7 +54,7 @@ h1 span{color:#14b8a6}
 @keyframes bob{50%{transform:translateZ(110px) translateY(-14px)}}
 
 .marquee{background:#0f2a2a;border-block:1px solid #14b8a6;overflow:hidden;white-space:nowrap;padding:13px 0;font-weight:900;color:#5eead4}
-.marquee div{display:inline-block;animation:move 20s linear infinite}
+.marquee div{display:inline-block;animation:move 20s linear infinite;will-change:transform}
 @keyframes move{to{transform:translateX(50%)}}
 
 section{max-width:1050px;margin:0 auto;padding:75px 22px}
@@ -78,46 +77,68 @@ h2 span{color:#14b8a6}
 @keyframes bob2{50%{transform:translateY(-9px)}}
 .skill:hover{border-color:#14b8a6;color:#5eead4}
 
-.contact{text-align:center;background:linear-gradient(140deg,#0f2a2a,#16213a);border:1px solid #14b8a6;border-radius:28px;padding:55px 25px;transition:.4spadding:12px;background:#0f1b2e;box-sizing:border-box;}
-.contact:hover{transform:scale(1.02);box-shadow:0 0 55px rgba(20,184,166,.25)}
-footer{text-align:center;padding:28px;color:#7c8aa0}
- .photos{overflow:hidden;padding:45px 0 10px}
+.photos{overflow:hidden;padding:45px 0 10px}
 .photos h2{margin-bottom:28px}
-.cert{display:block;margin:0 auto;width:min(680px,92vw);padding:8px;background:#0f1b2e;box-sizing:border-box;border-radius:24px;border:1px solid #14b8a6;box-shadow:0 20px 50px rgba(0,0,0,.45);transition:.3s} .s{max-width:700px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;gap:12px}
+.cert{display:block;margin:0 auto;width:min(680px,92vw);padding:8px;background:#0f1b2e;border-radius:24px;border:1px solid #14b8a6;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.works{max-width:700px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;gap:12px}
 .work{display:flex;align-items:center;gap:18px;background:#0f1b2e;border:1px solid #263650;border-radius:16px;padding:16px 20px;text-align:right;transition:.3s}
 .work:hover{transform:translateX(-6px);border-color:#14b8a6}
- .reveal{opacity:0;transform:translateY(30px);transition:.7s}
-.reveal.show{opacity:1;transform:none}
-.work.reveal.show:hover{transform:translateX(-6px)}
 .work b{font-size:26px;color:#14b8a6;opacity:.5}
 .work h3{margin:0 0 3px;font-size:19px}
 .work p{color:#9fb3c8;margin:0;line-height:1.7}
-.track{display:flex;gap:18px;width:max-content;animation:slide 22s linear infinite}
-.track img{width:230px;height:290px;object-fit:cover;border-radius:20px;border:2px solid #263650;transition:.4s}
-.track img:nth-child(odd){transform:rotate(-3deg) translateY(10px)}
-.track img:nth-child(even){transform:rotate(3deg)}
-.track img:hover{transform:scale(1.06) rotate(0);border-color:#14b8a6}
-@keyframes slide{to{transform:translateX(50%)}}
+.reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.reveal.show{opacity:1;transform:none}
+.work.reveal.show:hover{transform:translateX(-6px)}
+
+.journey{max-width:800px}
+.timeline{border-right:3px solid #6c5ce7;padding-right:25px;margin-top:35px}
+.timeline div{margin-bottom:30px;position:relative}
+.timeline div:last-child{margin-bottom:0}
+.timeline i{position:absolute;right:-36px;top:4px;width:18px;height:18px;border-radius:50%;background:#00b8d4}
+.timeline div:nth-child(even) i{background:#6c5ce7}
+.timeline b{color:#00b8d4;font-size:18px}
+.timeline div:nth-child(even) b{color:#a99cff}
+.timeline h3{margin:4px 0}
+.timeline p{opacity:.85}
+
+.contact{text-align:center;background:linear-gradient(140deg,#0f2a2a,#16213a);border:1px solid #14b8a6;border-radius:28px;padding:55px 25px;transition:.4s}
+.contact:hover{transform:scale(1.02);box-shadow:0 0 55px rgba(20,184,166,.25)}
+footer{text-align:center;padding:28px;color:#7c8aa0}
+.visitors{text-align:center;padding:20px;opacity:.8}
+
+.goog-te-banner-frame{display:none!important}
+body{top:0!important}
+#google_translate_element{display:none!important}
+#langBtn{position:fixed;top:15px;left:15px;z-index:9999;background:#171d38;color:#fff;border:1px solid #6c5ce7;border-radius:50px;padding:10px 20px;font-weight:bold;cursor:pointer;font-size:15px}
+
 @media(max-width:700px){
- .hero{flex-direction:row;flex-wrap:nowrap;min-height:auto;padding:42px 14px 50px;gap:14px}
- .stage{order:0;width:44vw;height:84vw;max-height:400px;flex-shrink:0}
- .photo{inset:8px;border-radius:18px}
- .ring1{inset:-6px}
- .ring2{inset:2px}
- .txt{text-align:right}
- .tag{font-size:12px;padding:6px 12px;margin-bottom:12px}
- h1{font-size:37px}
-.job{font-size:15px;height:27px;margin:10px 0;white-space:nowrap;overflow:hidden}
- .sub{font-size:14px;line-height:1.85}
- .btn{padding:11px 18px;font-size:14px;margin:16px 0 0 6px}
- .chip{font-size:10.5px;padding:6px 10px;border-radius:10px}
- .chip1{top:16px;right:0}
- .chip2{bottom:38px;left:0}
- .chip3{bottom:-4px;right:16px}
-}</style>
+.hero{flex-direction:row;flex-wrap:nowrap;min-height:auto;padding:42px 14px 50px;gap:14px}
+.stage{width:44vw;height:84vw;max-height:400px;flex-shrink:0}
+.photo{inset:8px;border-radius:18px}
+.ring1{inset:-6px}
+.ring2{inset:2px}
+.txt{text-align:right}
+.tag{font-size:12px;padding:6px 12px;margin-bottom:12px}
+h1{font-size:37px}
+.job{font-size:15px;height:27px;min-height:0;margin:10px 0;white-space:nowrap;overflow:hidden}
+.sub{font-size:14px;line-height:1.85}
+.btn{padding:11px 18px;font-size:14px;margin:16px 0 0 6px}
+.chip{font-size:10.5px;padding:6px 10px;border-radius:10px}
+.chip1{top:16px;right:0}
+.chip2{bottom:38px;left:0}
+.chip3{bottom:-4px;right:16px}
+/* تخفيف الموبايل: الصورة والشريط بس اللي يتحركوا */
+.orb{animation:none;filter:blur(40px)}
+.ring,.photo img,.chip,.skill{animation:none}
+.card,.work,.reveal{transition:opacity .5s}
+}
+</style>
 </head>
 <body>
 <div class="bg"></div><div class="orb orb1"></div><div class="orb orb2"></div>
+
+<button id="langBtn" class="notranslate">🌐 EN</button>
+<div id="google_translate_element"></div>
 
 <div class="hero">
   <div class="txt">
@@ -127,9 +148,8 @@ footer{text-align:center;padding:28px;color:#7c8aa0}
     <p class="sub">أنا يوسف سعيد، الرئيس التنفيذي ومؤسس شركة Black Logic، ومطور مواقع للمحلات. بعملك موقع شيك وسريع، منتجاتك فيه بالصور والأسعار، وطلباتك توصلك واتساب جاهزة.</p>
     <a class="btn" href="#work">شوف شغلي</a>
     <a class="btn btn2" href="#contact">كلمني</a>
-   <a class="btn " href="cv.html">تحميل CV</a>
+    <a class="btn" href="cv.html">تحميل CV</a>
   </div>
-
   <div class="stage">
     <div class="ring ring1"></div><div class="ring ring2"></div>
     <div class="photo"><img src="me.jpg" alt="Yousef Said"></div>
@@ -140,16 +160,20 @@ footer{text-align:center;padding:28px;color:#7c8aa0}
 </div>
 
 <div class="marquee"><div>YOUSEF SAID ✦ CEO OF BLACK LOGIC ✦ مواقع محلات بالتقسيط ✦ 500 جنيه مقدم ✦ قسط من 300 جنيه ✦ YOUSEF SAID ✦ CEO OF BLACK LOGIC ✦ مواقع محلات بالتقسيط ✦ 500 جنيه مقدم ✦ قسط من 300 جنيه ✦&nbsp;</div></div>
+
 <div class="photos">
-<h2>My <span>Certificates</span></h2>
-<a href="cert1.jpg" target="_blank"><img class="cert" src="cert1.jpg"></a>
- <h2 style="margin-top:60px">My <span>Works</span></h2>
-<div class="works">
-  <a class="work" href="https://3m-shop.424kvvsztn.workers.dev/" target="_blank" style="text-decoration:none;color:inherit"><b>01</b><div><h3>متجر 3M</h3><p>متجر لبيع الأجهزة الكهربائية، عرض منتجات بالأسعار وطلب واتساب.</p></div></a>
-  <a class="work" href="https://mmtn8w46j5-netizen.github.io/clothes-demo/" target="_blank" style="text-decoration:none;color:inherit"><b>02</b><div><h3>دار الأناقة</h3><p>محل ملابس، عرض منتجات بمقاسات وألوان وطلب سريع.</p></div></a>
-  <a class="work" href="https://mmtn8w46j5-netizen.github.io/mobiles-demo/" target="_blank" style="text-decoration:none;color:inherit"><b>03</b><div><h3>فون ستور</h3><p>موقع موبايلات، عرض أجهزة بالمواصفات والأسعار.</p></div></a>
-  <a class="work" href="https://mmtn8w46j5-netizen.github.io/restaurant-demo/" target="_blank" style="text-decoration:none;color:inherit"><b>04</b><div><h3>منيو مطعم</h3><p>منيو بصور الأكل وأسعارها، وزرار طلب واتساب على طول.</p></div></a>
-</div> <section>
+  <h2>My <span>Certificates</span></h2>
+  <a href="cert1.jpg" target="_blank"><img class="cert" src="cert1.jpg" alt="شهادة"></a>
+  <h2 style="margin-top:60px">My <span>Works</span></h2>
+  <div class="works">
+    <a class="work" href="https://3m-shop.424kvvsztn.workers.dev/" target="_blank"><b>01</b><div><h3>متجر 3M</h3><p>متجر لبيع الأجهزة الكهربائية، عرض منتجات بالأسعار وطلب واتساب.</p></div></a>
+    <a class="work" href="https://mmtn8w46j5-netizen.github.io/clothes-demo/" target="_blank"><b>02</b><div><h3>دار الأناقة</h3><p>محل ملابس، عرض منتجات بمقاسات وألوان وطلب سريع.</p></div></a>
+    <a class="work" href="https://mmtn8w46j5-netizen.github.io/mobiles-demo/" target="_blank"><b>03</b><div><h3>فون ستور</h3><p>موقع موبايلات، عرض أجهزة بالمواصفات والأسعار.</p></div></a>
+    <a class="work" href="https://mmtn8w46j5-netizen.github.io/restaurant-demo/" target="_blank"><b>04</b><div><h3>منيو مطعم</h3><p>منيو بصور الأكل وأسعارها، وزرار طلب واتساب على طول.</p></div></a>
+  </div>
+</div>
+
+<section>
   <h2>ليه تختار <span>Black Logic؟</span></h2>
   <p class="lead">ثلاث أسباب تخليك تبدأ وانت مطمن</p>
   <div class="grid">
@@ -178,17 +202,28 @@ footer{text-align:center;padding:28px;color:#7c8aa0}
   </div>
 </section>
 
+<section class="journey">
+  <h2>رحلتي</h2>
+  <div class="timeline">
+    <div><i></i><b>2023</b><h3>البداية</h3><p>بدأت أتعلم البرمجة، وأول مشروع عملته كان سيستم عيادة طبية.</p></div>
+    <div><i></i><b>بعدها</b><h3>تطوير المهارات</h3><p>اتعمقت في HTML و CSS و JavaScript وبقيت أبني مواقع سريعة ومتجاوبة مع الموبايل.</p></div>
+    <div><i></i><b>ثم</b><h3>مشاريع حقيقية</h3><p>عملت متاجر إلكترونية ومنيوهات مطاعم بطلب واتساب لمحلات وأنشطة حقيقية.</p></div>
+    <div><i></i><b>النهاردة</b><h3>شركتي وموقعي</h3><p>عندي موقع شركتي وموقعي الشخصي، وبساعد المحلات والمطاعم يبقى ليهم حضور أونلاين يبيع.</p></div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="contact">
     <h2>عندك محل وعايز تبيع أونلاين؟</h2>
     <p class="lead">ابعتلنا رسالة وهنبعتلك نموذج تجربه بنفسك</p>
-   <a class="btn" href="https://wa.me/201140792841?text=السلام%20عليكم،%20عايز%20أعمل%20موقع" target="_blank" >كلمني واتساب</a>
+    <a class="btn" href="https://wa.me/201140792841?text=السلام%20عليكم،%20عايز%20أعمل%20موقع" target="_blank">كلمني واتساب</a>
     <a class="btn" href="https://www.facebook.com/100039634112149">كلمني على فيسبوك</a>
     <a class="btn btn2" href="https://www.instagram.com/yosefsaid.1">انستجرام</a>
   </div>
 </section>
 
 <footer>© 2027 YOUSEF SAID • CEO of Black Logic</footer>
+<div class="visitors"><img src="https://hits.sh/mmtn8w46j5-netizen.github.io/yousef-portfolio.svg?label=visitors&color=6c5ce7" alt="visitors"></div>
 
 <script>
 let words=["CEO شركة Black Logic","مطور مواقع للمحلات","بعمل موقعك بالتقسيط"],w=0,i=0,del=false;
@@ -197,112 +232,31 @@ function type(){let word=words[w];document.getElementById('typing').innerText=wo
  else{i--;if(i==0){del=false;w=(w+1)%words.length}}
  setTimeout(type,del?38:75)} type();
 
-document.querySelectorAll('.tilt').forEach(c=>{
- c.addEventListener('mousemove',e=>{let r=c.getBoundingClientRect();
-  let x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  c.style.transform=`rotateY(${x*16}deg) rotateX(${-y*14}deg) translateY(-8px)`});
- c.addEventListener('mouseleave',()=>c.style.transform='');
-});
+if(matchMedia('(hover:hover)').matches){
+ document.querySelectorAll('.tilt').forEach(c=>{
+  c.addEventListener('mousemove',e=>{let r=c.getBoundingClientRect();
+   let x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   c.style.transform=`rotateY(${x*16}deg) rotateX(${-y*14}deg) translateY(-8px)`});
+  c.addEventListener('mouseleave',()=>c.style.transform='');
+ });
+}
 
-let io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}));
+let io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}));
 document.querySelectorAll('.card').forEach(c=>io.observe(c));
- document.querySelectorAll('.work,.cert,h2').forEach(c=>{c.classList.add('reveal');io.observe(c)});
-</script>
- <div style="text-align:center;padding:20px;opacity:.8">
-<img src="https://hits.sh/mmtn8w46j5-netizen.github.io/yousef-portfolio.svg?label=visitors&color=6c5ce7" alt="visitors">
-</div>
-<script>
-const links=[
-["3M","https://3m-shop.424kvvsztn.workers.dev/"],
-["الأناقة","https://mmtn8w46j5-netizen.github.io/clothes-demo/"],
-["الاناقه","https://mmtn8w46j5-netizen.github.io/clothes-demo/"],
-["فون","https://mmtn8w46j5-netizen.github.io/mobiles-demo/"],
-["الدمشقي","https://mmtn8w46j5-netizen.github.io/restaurant-demo/"],
-["الشركة","https://black-logic.424kvvsztn.workers.dev/"],
-["Black Logic","https://black-logic.424kvvsztn.workers.dev/"]
-];
-document.querySelectorAll(".visit-btn").forEach(b=>b.remove());
-document.querySelectorAll("h2,h3,h4").forEach(h=>{
-  const found=links.find(([name])=>h.textContent.includes(name));
-  if(!found)return;
-  const card=h.closest("[class*=card],[class*=project],[class*=work],article,li")||h.parentElement;
-  card.style.cursor="pointer";
-  card.title="اضغط لزيارة الموقع";
-  card.addEventListener("click",()=>window.open(found[1],"_blank"));
-});
-</script>
- <script>
-const journey=document.createElement("section");
-journey.style.cssText="max-width:800px;margin:60px auto;padding:0 20px;color:#e8eaf2;font-family:Arial,sans-serif";
-journey.innerHTML=`
-<h2 style="text-align:center;font-size:30px;margin-bottom:35px">رحلتي</h2>
-<div style="border-right:3px solid #6c5ce7;padding-right:25px">
-<div style="margin-bottom:30px;position:relative">
-<span style="position:absolute;right:-36px;top:4px;width:18px;height:18px;border-radius:50%;background:#00b8d4"></span>
-<b style="color:#00b8d4;font-size:18px">2023</b>
-<h3 style="margin:4px 0">البداية</h3>
-<p style="opacity:.85;margin:0">بدأت أتعلم البرمجة، وأول مشروع عملته كان سيستم عيادة طبية.</p>
-</div>
-<div style="margin-bottom:30px;position:relative">
-<span style="position:absolute;right:-36px;top:4px;width:18px;height:18px;border-radius:50%;background:#6c5ce7"></span>
-<b style="color:#a99cff;font-size:18px">بعدها</b>
-<h3 style="margin:4px 0">تطوير المهارات</h3>
-<p style="opacity:.85;margin:0">اتعمقت في HTML و CSS و JavaScript وبقيت أبني مواقع سريعة ومتجاوبة مع الموبايل.</p>
-</div>
-<div style="margin-bottom:30px;position:relative">
-<span style="position:absolute;right:-36px;top:4px;width:18px;height:18px;border-radius:50%;background:#00b8d4"></span>
-<b style="color:#00b8d4;font-size:18px">ثم</b>
-<h3 style="margin:4px 0">مشاريع حقيقية</h3>
-<p style="opacity:.85;margin:0">عملت متاجر إلكترونية ومنيوهات مطاعم بطلب واتساب لمحلات وأنشطة حقيقية.</p>
-</div>
-<div style="position:relative">
-<span style="position:absolute;right:-36px;top:4px;width:18px;height:18px;border-radius:50%;background:#6c5ce7"></span>
-<b style="color:#a99cff;font-size:18px">النهاردة</b>
-<h3 style="margin:4px 0">شركتي وموقعي</h3>
-<p style="opacity:.85;margin:0">عندي موقع شركتي وموقعي الشخصي، وبساعد المحلات والمطاعم يبقى ليهم حضور أونلاين يبيع.</p>
-</div>
-</div>`;
-const footer=document.querySelector("footer");
-if(footer){footer.before(journey)}else{document.body.appendChild(journey)}
-</script>
- <style>
-@media(max-width:768px){
-*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html{scroll-behavior:auto!important}
-body{overflow-x:hidden}
-}
-</style>
- <style>
-.goog-te-banner-frame{display:none!important}
-body{top:0!important}
-#google_translate_element{position:fixed;top:15px;left:15px;z-index:9999}
-#google_translate_element select{background:#171d38;color:#fff;border:1px solid #6c5ce7;border-radius:10px;padding:8px 12px;font-weight:bold;cursor:pointer}
-</style>
-<div id="google_translate_element"></div>
-<script>
-function googleTranslateElementInit(){
-new google.translate.TranslateElement({pageLanguage:"ar",includedLanguages:"en,ar",layout:google.translate.TranslateElement.InlineLayout.SIMPLE},"google_translate_element");
-}
-</script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
- <style>
-.goog-te-gadget-simple{background:#171d38!important;border:1px solid #6c5ce7!important;border-radius:12px!important;padding:8px 14px!important;font-family:Arial!important}
-.goog-te-gadget-simple span{color:#fff!important;font-weight:bold!important}
-.goog-te-gadget-icon{display:none!important}
-.goog-te-menu-value span:last-child{color:#00b8d4!important}
-</style>
- <style>
-#google_translate_element{display:none!important}
-</style>
-<button id="langBtn" class="notranslate" style="position:fixed;top:15px;left:15px;z-index:9999;background:#171d38;color:#fff;border:1px solid #6c5ce7;border-radius:50px;padding:10px 20px;font-weight:bold;cursor:pointer;font-size:15px">🌐 EN</button>
-<script>
+document.querySelectorAll('.work,.cert,h2').forEach(c=>{c.classList.add('reveal');io.observe(c)});
+
 const isEn=document.cookie.includes("googtrans=/ar/en");
 if(isEn)document.getElementById("langBtn").textContent="🌐 عربي";
 document.getElementById("langBtn").onclick=function(){
-const lang=isEn?"ar":"en";
-document.cookie="googtrans=/ar/"+lang+";path=/";
-document.cookie="googtrans=/ar/"+lang+";path=/;domain="+location.hostname;
-location.reload();
+ const lang=isEn?"ar":"en";
+ document.cookie="googtrans=/ar/"+lang+";path=/";
+ document.cookie="googtrans=/ar/"+lang+";path=/;domain="+location.hostname;
+ location.reload();
 };
+function googleTranslateElementInit(){
+ new google.translate.TranslateElement({pageLanguage:"ar",includedLanguages:"en,ar"},"google_translate_element");
+}
 </script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
