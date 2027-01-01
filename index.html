@@ -211,5 +211,29 @@ document.querySelectorAll('.card').forEach(c=>io.observe(c));
  <div style="text-align:center;padding:20px;opacity:.8">
 <img src="https://hits.sh/mmtn8w46j5-netizen.github.io/yousef-portfolio.svg?label=visitors&color=6c5ce7" alt="visitors">
 </div>
+ <script>
+const links=[
+["3M","https://3m-shop.424kvvsztn.workers.dev/"],
+["الأناقة","https://mmtn8w46j5-netizen.github.io/clothes-demo/"],
+["الاناقه","https://mmtn8w46j5-netizen.github.io/clothes-demo/"],
+["فون","https://mmtn8w46j5-netizen.github.io/mobiles-demo/"],
+["الدمشقي","https://mmtn8w46j5-netizen.github.io/restaurant-demo/"],
+["الشركة","https://black-logic.424kvvsztn.workers.dev/"],
+["Black Logic","https://black-logic.424kvvsztn.workers.dev/"]
+];
+document.querySelectorAll("h2,h3,h4").forEach(h=>{
+  const found=links.find(([name])=>h.textContent.includes(name));
+  if(!found)return;
+  const card=h.closest("div,article,li")||h.parentElement;
+  if(card.querySelector(".visit-btn"))return;
+  const a=document.createElement("a");
+  a.className="visit-btn";
+  a.href=found[1];
+  a.target="_blank";
+  a.textContent="زيارة الموقع ↗";
+  a.style.cssText="display:inline-block;margin-top:12px;background:linear-gradient(135deg,#6c5ce7,#00b8d4);color:#fff;padding:9px 20px;border-radius:10px;text-decoration:none;font-weight:bold";
+  card.appendChild(a);
+});
+</script>
 </body>
 </html>
