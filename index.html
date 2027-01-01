@@ -144,8 +144,8 @@ h1{font-size:37px}
   <div class="txt">
     <span class="tag">CEO • Black Logic</span>
     <h1>YOUSEF<br><span>SAID</span></h1>
-    <div class="job" id="typing"></div>
-    <p class="sub">أنا يوسف سعيد، الرئيس التنفيذي ومؤسس شركة Black Logic، ومطور مواقع للمحلات. بعملك موقع شيك وسريع، منتجاتك فيه بالصور والأسعار، وطلباتك توصلك واتساب جاهزة.</p>
+<div class="job notranslate" id="typing"></div>
+  <p class="sub">أنا يوسف سعيد، الرئيس التنفيذي ومؤسس شركة Black Logic، ومطور مواقع للمحلات. بعملك موقع شيك وسريع، منتجاتك فيه بالصور والأسعار، وطلباتك توصلك واتساب جاهزة.</p>
     <a class="btn" href="#work">شوف شغلي</a>
     <a class="btn btn2" href="#contact">كلمني</a>
     <a class="btn" href="cv.html">تحميل CV</a>
@@ -226,8 +226,10 @@ h1{font-size:37px}
 <div class="visitors"><img src="https://hits.sh/mmtn8w46j5-netizen.github.io/yousef-portfolio.svg?label=visitors&color=6c5ce7" alt="visitors"></div>
 
 <script>
-let words=["CEO شركة Black Logic","مطور مواقع للمحلات","بعمل موقعك بالتقسيط"],w=0,i=0,del=false;
-function type(){let word=words[w];document.getElementById('typing').innerText=word.slice(0,i);
+const en=document.cookie.includes("googtrans=/ar/en");
+if(en){document.documentElement.dir="ltr";document.documentElement.lang="en"}
+let words=en?["CEO of Black Logic","Website developer for shops","Your site in installments"]:["CEO شركة Black Logic","مطور مواقع للمحلات","بعمل موقعك بالتقسيط"],w=0,i=0,del=false;
+  function type(){let word=words[w];document.getElementById('typing').innerText=word.slice(0,i);
  if(!del){i++;if(i>word.length){del=true;setTimeout(type,1300);return}}
  else{i--;if(i==0){del=false;w=(w+1)%words.length}}
  setTimeout(type,del?38:75)} type();
