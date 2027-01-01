@@ -269,5 +269,12 @@ journey.innerHTML=`
 const footer=document.querySelector("footer");
 if(footer){footer.before(journey)}else{document.body.appendChild(journey)}
 </script>
+ <style>
+@media(max-width:768px){
+*{animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html{scroll-behavior:auto!important}
+body{overflow-x:hidden}
+}
+</style>
 </body>
 </html>
