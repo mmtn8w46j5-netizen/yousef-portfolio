@@ -235,5 +235,39 @@ document.querySelectorAll("h2,h3,h4").forEach(h=>{
   card.appendChild(a);
 });
 </script>
+ <script>
+const journey=document.createElement("section");
+journey.style.cssText="max-width:800px;margin:60px auto;padding:0 20px;color:#e8eaf2;font-family:Arial,sans-serif";
+journey.innerHTML=`
+<h2 style="text-align:center;font-size:30px;margin-bottom:35px">رحلتي</h2>
+<div style="border-right:3px solid #6c5ce7;padding-right:25px">
+<div style="margin-bottom:30px;position:relative">
+<span style="position:absolute;right:-36px;top:4px;width:18px;height:18px;border-radius:50%;background:#00b8d4"></span>
+<b style="color:#00b8d4;font-size:18px">2023</b>
+<h3 style="margin:4px 0">البداية</h3>
+<p style="opacity:.85;margin:0">بدأت أتعلم البرمجة، وأول مشروع عملته كان سيستم عيادة طبية.</p>
+</div>
+<div style="margin-bottom:30px;position:relative">
+<span style="position:absolute;right:-36px;top:4px;width:18px;height:18px;border-radius:50%;background:#6c5ce7"></span>
+<b style="color:#a99cff;font-size:18px">بعدها</b>
+<h3 style="margin:4px 0">تطوير المهارات</h3>
+<p style="opacity:.85;margin:0">اتعمقت في HTML و CSS و JavaScript وبقيت أبني مواقع سريعة ومتجاوبة مع الموبايل.</p>
+</div>
+<div style="margin-bottom:30px;position:relative">
+<span style="position:absolute;right:-36px;top:4px;width:18px;height:18px;border-radius:50%;background:#00b8d4"></span>
+<b style="color:#00b8d4;font-size:18px">ثم</b>
+<h3 style="margin:4px 0">مشاريع حقيقية</h3>
+<p style="opacity:.85;margin:0">عملت متاجر إلكترونية ومنيوهات مطاعم بطلب واتساب لمحلات وأنشطة حقيقية.</p>
+</div>
+<div style="position:relative">
+<span style="position:absolute;right:-36px;top:4px;width:18px;height:18px;border-radius:50%;background:#6c5ce7"></span>
+<b style="color:#a99cff;font-size:18px">النهاردة</b>
+<h3 style="margin:4px 0">شركتي وموقعي</h3>
+<p style="opacity:.85;margin:0">عندي موقع شركتي وموقعي الشخصي، وبساعد المحلات والمطاعم يبقى ليهم حضور أونلاين يبيع.</p>
+</div>
+</div>`;
+const footer=document.querySelector("footer");
+if(footer){footer.before(journey)}else{document.body.appendChild(journey)}
+</script>
 </body>
 </html>
