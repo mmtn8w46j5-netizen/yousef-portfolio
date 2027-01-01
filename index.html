@@ -77,9 +77,12 @@ h2 span{color:#14b8a6}
 footer{text-align:center;padding:28px;color:#7c8aa0}
  .photos{overflow:hidden;padding:45px 0 10px}
 .photos h2{margin-bottom:28px}
-.cert{display:block;margin:0 auto;width:min(680px,92vw);padding:8px;background:#0f1b2e;box-sizing:border-box;border-radius:24px;border:1px solid #14b8a6;box-shadow:0 20px 50px rgba(0,0,0,.45);transition:.3s} .works{max-width:700px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;gap:12px}
+.cert{display:block;margin:0 auto;width:min(680px,92vw);padding:8px;background:#0f1b2e;box-sizing:border-box;border-radius:24px;border:1px solid #14b8a6;box-shadow:0 20px 50px rgba(0,0,0,.45);transition:.3s} .s{max-width:700px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;gap:12px}
 .work{display:flex;align-items:center;gap:18px;background:#0f1b2e;border:1px solid #263650;border-radius:16px;padding:16px 20px;text-align:right;transition:.3s}
 .work:hover{transform:translateX(-6px);border-color:#14b8a6}
+ .reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.reveal.show{opacity:1;transform:none}
+.work.reveal.show:hover{transform:translateX(-6px)}
 .work b{font-size:26px;color:#14b8a6;opacity:.5}
 .work h3{margin:0 0 3px;font-size:19px}
 .work p{color:#9fb3c8;margin:0;line-height:1.7}
@@ -196,6 +199,7 @@ document.querySelectorAll('.tilt').forEach(c=>{
 
 let io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}));
 document.querySelectorAll('.card').forEach(c=>io.observe(c));
+ document.querySelectorAll('.work,.cert,h2').forEach(c=>{c.classList.add('reveal');io.observe(c)});
 </script>
 </body>
 </html>
