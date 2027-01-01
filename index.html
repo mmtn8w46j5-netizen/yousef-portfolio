@@ -290,5 +290,19 @@ new google.translate.TranslateElement({pageLanguage:"ar",includedLanguages:"en,a
 .goog-te-gadget-icon{display:none!important}
 .goog-te-menu-value span:last-child{color:#00b8d4!important}
 </style>
+ <style>
+#google_translate_element{display:none!important}
+</style>
+<button id="langBtn" class="notranslate" style="position:fixed;top:15px;left:15px;z-index:9999;background:#171d38;color:#fff;border:1px solid #6c5ce7;border-radius:50px;padding:10px 20px;font-weight:bold;cursor:pointer;font-size:15px">🌐 EN</button>
+<script>
+const isEn=document.cookie.includes("googtrans=/ar/en");
+if(isEn)document.getElementById("langBtn").textContent="🌐 عربي";
+document.getElementById("langBtn").onclick=function(){
+const lang=isEn?"ar":"en";
+document.cookie="googtrans=/ar/"+lang+";path=/";
+document.cookie="googtrans=/ar/"+lang+";path=/;domain="+location.hostname;
+location.reload();
+};
+</script>
 </body>
 </html>
