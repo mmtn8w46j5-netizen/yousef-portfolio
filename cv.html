@@ -5,36 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yousef Said - CV</title>
 <style>
-body{font-family:Arial,sans-serif;max-width:750px;margin:40px auto;padding:20px;color:#222;line-height:1.6}
-h1{margin:0;font-size:34px}
-.role{color:#6c5ce7;font-weight:bold;margin:4px 0 12px}
-h2{border-bottom:2px solid #6c5ce7;padding-bottom:4px;margin-top:28px}
-a{color:#6c5ce7}
-button{background:#6c5ce7;color:#fff;border:0;padding:10px 22px;border-radius:8px;cursor:pointer;font-size:15px}
-@media print{button{display:none}}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;margin:0;background:#f4f4f8;color:#222;line-height:1.6}
+header{background:linear-gradient(135deg,#6c5ce7,#00b8d4);color:#fff;text-align:center;padding:45px 20px}
+header h1{margin:0;font-size:38px}
+header p{margin:6px 0;opacity:.95}
+header a{color:#fff}
+main{max-width:750px;margin:25px auto;padding:0 18px 40px}
+section{background:#fff;border-radius:14px;padding:20px 24px;margin-bottom:18px;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+h2{color:#6c5ce7;margin:0 0 10px;font-size:21px}
+.chip{display:inline-block;background:#efeaff;color:#6c5ce7;padding:5px 14px;border-radius:20px;margin:3px;font-weight:bold;font-size:14px}
+.proj{border-right:4px solid #00b8d4;padding:4px 12px;margin:12px 0}
+button{display:block;margin:25px auto;background:#6c5ce7;color:#fff;border:0;padding:13px 30px;border-radius:10px;cursor:pointer;font-size:16px;font-weight:bold}
+@media print{button{display:none}body{background:#fff}section{box-shadow:none;border:1px solid #ddd}}
 </style>
 </head>
 <body>
+<header>
 <h1>Yousef Said</h1>
-<p class="role">Web Developer</p>
-<p>Phone / WhatsApp: +20 114 079 2841<br>
-Email: ysaid.123@icloud.com<br>
-Portfolio: <a href="https://mmtn8w46j5-netizen.github.io/yousef-portfolio/">mmtn8w46j5-netizen.github.io/yousef-portfolio</a></p>
-
+<p><b>Web Developer</b></p>
+<p>+20 114 079 2841 &nbsp;|&nbsp; ysaid.123@icloud.com</p>
+<p><a href="https://mmtn8w46j5-netizen.github.io/yousef-portfolio/">mmtn8w46j5-netizen.github.io/yousef-portfolio</a></p>
+</header>
+<main>
+<section>
 <h2>About</h2>
 <p>Web developer specialized in building e-commerce stores, restaurant menus, and business websites with online ordering via WhatsApp.</p>
-
+</section>
+<section>
 <h2>Education</h2>
 <p>Faculty of Computers and Artificial Intelligence</p>
-
+</section>
+<section>
 <h2>Skills</h2>
-<p>HTML - CSS - JavaScript - Responsive Design - GitHub Pages</p>
-
+<span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Responsive Design</span><span class="chip">GitHub Pages</span>
+</section>
+<section>
 <h2>Projects</h2>
-<p><b>3M Store</b> - E-commerce store with products, prices, and WhatsApp ordering.<br>
-<b>Dar Al Anaqa</b> - E-commerce store with products, prices, and WhatsApp ordering.</p>
-
-<br>
+<div class="proj"><b>3M Store</b><br>E-commerce store with products, prices, and WhatsApp ordering.</div>
+<div class="proj"><b>Dar Al Anaqa</b><br>E-commerce store with products, prices, and WhatsApp ordering.</div>
+</section>
 <button onclick="window.print()">Download / Print PDF</button>
+</main>
 </body>
 </html>
