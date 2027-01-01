@@ -211,7 +211,106 @@ h1{font-size:37px}
     <div><i></i><b>النهاردة</b><h3>شركتي وموقعي</h3><p>عندي موقع شركتي وموقعي الشخصي، وبساعد المحلات والمطاعم يبقى ليهم حضور أونلاين يبيع.</p></div>
   </div>
 </section>
+<style>
+.demo-box{max-width:700px;margin:0 auto;text-align:center}
+.demo-box input,.demo-box select{width:100%;padding:15px;margin:8px 0;border-radius:14px;border:1px solid #263650;background:#101a2e;color:#fff;font-size:17px;font-family:inherit}
+.phone{width:min(320px,88vw);margin:28px auto;background:#0f1b2e;border:3px solid #263650;border-radius:38px;padding:22px 16px;box-shadow:0 30px 60px rgba(0,0,0,.5);text-align:right}
+.phone h3{color:#5eead4;font-size:24px;text-align:center}
+.phone .slogan{text-align:center;color:#94a3b8;margin-bottom:16px}
+.prod{display:flex;justify-content:space-between;align-items:center;background:#16213a;border-radius:14px;padding:12px 14px;margin:9px 0}
+.prod b{color:#d6c7a8}
+.phone .order{display:block;text-align:center;background:#25d366;color:#fff;font-weight:900;padding:13px;border-radius:14px;margin-top:16px}
+.ba{position:relative;max-width:700px;height:300px;margin:0 auto;border-radius:24px;overflow:hidden;border:1px solid #263650}
+.ba>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center}
+.ba .before{background:#1a1a22;color:#888}
+.ba .after{background:linear-gradient(140deg,#0f2a2a,#16213a);clip-path:inset(0 0 0 50%)}
+.ba h3{font-size:28px}
+.ba .after h3{color:#5eead4}
+.ba input{position:absolute;inset:auto 0 18px 0;width:88%;margin:0 auto;accent-color:#14b8a6;z-index:3}
+#chatBtn{position:fixed;bottom:20px;left:20px;z-index:9999;width:60px;height:60px;border-radius:50%;border:none;background:#14b8a6;font-size:27px;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+#chatBox{position:fixed;bottom:92px;left:20px;z-index:9999;width:min(320px,88vw);background:#101a2e;border:1px solid #14b8a6;border-radius:20px;padding:18px;display:none;box-shadow:0 25px 50px rgba(0,0,0,.55)}
+#chatBox p{line-height:1.8;margin-bottom:12px}
+#chatBox button{display:block;width:100%;margin:7px 0;padding:11px;border-radius:12px;border:1px solid #263650;background:#16213a;color:#fff;font-family:inherit;font-weight:700;cursor:pointer}
+#chatBox a{display:block;text-align:center;background:#25d366;color:#fff;font-weight:900;padding:12px;border-radius:12px;margin-top:10px}
+</style>
 
+<section>
+  <h2>شوف موقع <span>محلك</span> قبل ما تطلبه</h2>
+  <p class="lead">اكتب اسم محلك واختار نوعه، وشوفه قدامك على طول</p>
+  <div class="demo-box">
+    <input id="shopName" placeholder="اسم محلك... مثال: محل النور">
+    <select id="shopType">
+      <option value="clothes">👕 ملابس</option>
+      <option value="mobiles">📱 موبايلات</option>
+      <option value="food">🍔 مطعم</option>
+      <option value="electric">🔌 أجهزة كهربائية</option>
+      <option value="other">🏪 محل عام</option>
+    </select>
+    <div class="phone">
+      <h3 id="pvName">اسم محلك</h3>
+      <p class="slogan" id="pvSlogan">أهلاً بيك، اطلب وهنوصلك لحد البيت</p>
+      <div id="pvProducts"></div>
+      <span class="order">اطلب واتساب 💬</span>
+    </div>
+    <a class="btn" id="wantBtn" target="_blank" href="https://wa.me/201140792841">عايز موقع زي ده 🚀</a>
+  </div>
+</section>
+
+<section>
+  <h2>قبل <span>وبعد</span></h2>
+  <p class="lead">اسحب السلايدر وشوف الفرق</p>
+  <div class="ba">
+    <div class="before"><h3>😞 من غير موقع</h3><p>الزبون بيسأل على السعر في الكومنتات ومبيردش حد<br>ومبيعاتك واقفة على اللي يعدي قدام المحل</p></div>
+    <div class="after" id="baAfter"><h3>🚀 بموقع Black Logic</h3><p>منتجاتك بالصور والأسعار 24 ساعة<br>والطلب بيوصلك واتساب جاهز بالاسم والعنوان</p></div>
+    <input type="range" id="baRange" min="0" max="100" value="50">
+  </div>
+</section>
+
+<button id="chatBtn">💬</button>
+<div id="chatBox">
+  <p id="chatMsg">أهلاً بيك 👋 أنا مساعد Black Logic. محلك نوعه ايه؟</p>
+  <div id="chatOpts"></div>
+</div>
+
+<script>
+const catalog={
+ clothes:[["👕","تيشيرت قطن","350 ج"],["👖","بنطلون جينز","650 ج"],["🧥","جاكيت شتوي","1200 ج"]],
+ mobiles:[["📱","موبايل 256 جيجا","12,500 ج"],["🎧","سماعة بلوتوث","850 ج"],["⌚","ساعة ذكية","1,900 ج"]],
+ food:[["🍔","برجر لحم","180 ج"],["🍕","بيتزا وسط","240 ج"],["🍟","بطاطس كبيرة","70 ج"]],
+ electric:[["🧊","تلاجة 14 قدم","28,000 ج"],["📺","شاشة 43 بوصة","16,500 ج"],["🌀","مروحة ستاند","2,400 ج"]],
+ other:[["⭐","منتج مميز","500 ج"],["🔥","عرض اليوم","300 ج"],["🎁","الأكثر مبيعاً","750 ج"]]
+};
+const typeNames={clothes:"محل ملابس",mobiles:"محل موبايلات",food:"مطعم",electric:"أجهزة كهربائية",other:"محل"};
+function renderDemo(){
+ const name=document.getElementById('shopName').value.trim()||"اسم محلك";
+ const type=document.getElementById('shopType').value;
+ document.getElementById('pvName').textContent=name;
+ document.getElementById('pvProducts').innerHTML=catalog[type].map(p=>
+  `<div class="prod"><span>${p[0]} ${p[1]}</span><b>${p[2]}</b></div>`).join('');
+ const msg=encodeURIComponent(`السلام عليكم، أنا صاحب ${name} (${typeNames[type]}) وعايز موقع زي اللي شفته في موقعك`);
+ document.getElementById('wantBtn').href="https://wa.me/201140792841?text="+msg;
+}
+document.getElementById('shopName').addEventListener('input',renderDemo);
+document.getElementById('shopType').addEventListener('change',renderDemo);
+renderDemo();
+
+document.getElementById('baRange').addEventListener('input',function(){
+ document.getElementById('baAfter').style.clipPath=`inset(0 0 0 ${this.value}%)`;
+});
+
+const chatBox=document.getElementById('chatBox'),chatMsg=document.getElementById('chatMsg'),chatOpts=document.getElementById('chatOpts');
+document.getElementById('chatBtn').onclick=()=>chatBox.style.display=chatBox.style.display=="block"?"none":"block";
+Object.keys(typeNames).forEach(t=>{
+ const b=document.createElement('button');
+ b.textContent=typeNames[t];
+ b.onclick=()=>{
+  chatMsg.innerHTML=`تمام! موقع <b>${typeNames[t]}</b> عندنا بيبدأ بـ <b>500 جنيه مقدم</b> وقسط من <b>300 جنيه</b>، ومنتجاتك بالصور والطلب واتساب. تحب نبدأ؟`;
+  const msg=encodeURIComponent(`السلام عليكم، عندي ${typeNames[t]} وعايز أعرف تفاصيل الموقع بالتقسيط`);
+  chatOpts.innerHTML=`<a target="_blank" href="https://wa.me/201140792841?text=${msg}">كلمني واتساب 💬</a>`;
+ };
+ chatOpts.appendChild(b);
+});
+</script>
 <section id="contact">
   <div class="contact">
     <h2>عندك محل وعايز تبيع أونلاين؟</h2>
