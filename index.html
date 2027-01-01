@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOUSEF SAID | CEO of Black Logic</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',Arial}
+body{background:#0b1220;color:#eef2f7;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 80% 10%,#134e4a,#0b1220 55%)}
+.orb{position:fixed;border-radius:50%;filter:blur(60px);opacity:.45;z-index:-1;animation:float 9s ease-in-out infinite}
+.orb1{width:340px;height:340px;background:#14b8a6;top:-80px;left:-80px}
+.orb2{width:280px;height:280px;background:#d6c7a8;bottom:-60px;right:-60px;animation-delay:3s}
+@keyframes float{50%{transform:translateY(-40px) translateX(30px)}}
+
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:50px;padding:50px 6%;perspective:1200px;flex-wrap:wrap}
+.txt{max-width:560px;animation:drift 8s ease-in-out infinite}
+@keyframes drift{50%{transform:translateY(-12px)}}
+.tag{display:inline-block;background:rgba(20,184,166,.15);border:1px solid #14b8a6;color:#5eead4;padding:7px 18px;border-radius:30px;font-weight:700;margin-bottom:18px}
+h1{font-size:68px;font-weight:900;line-height:1.05}
+h1 span{color:#14b8a6}
+.job{font-size:26px;color:#d6c7a8;font-weight:900;margin:14px 0;min-height:40px}
+.sub{color:#cbd5e1;font-size:18px;line-height:1.9}
+.btn{display:inline-block;margin:24px 0 0 10px;padding:15px 34px;border-radius:30px;background:#14b8a6;color:#0b1220;font-weight:900;transition:.35s}
+.btn:hover{transform:translateY(-6px);box-shadow:0 20px 35px rgba(20,184,166,.35)}
+.btn2{background:transparent;color:#fff;border:2px solid #475569}
+.btn2:hover{border-color:#d6c7a8;color:#d6c7a8;box-shadow:none}
+
+/* الصورة بتتحرك لوحدها */
+.stage{position:relative;width:380px;height:480px;transform-style:preserve-3d;animation:sway 7s ease-in-out infinite}
+@keyframes sway{
+ 0%,100%{transform:rotateY(-14deg) rotateX(5deg) translateY(0)}
+ 25%{transform:rotateY(0deg) rotateX(-4deg) translateY(-14px)}
+ 50%{transform:rotateY(14deg) rotateX(5deg) translateY(0)}
+ 75%{transform:rotateY(0deg) rotateX(8deg) translateY(-10px)}
+}
+.photo{position:absolute;inset:25px;border-radius:28px;overflow:hidden;border:2px solid rgba(94,234,212,.5);transform:translateZ(55px);box-shadow:0 35px 70px rgba(0,0,0,.55)}
+.photo img{width:100%;height:100%;object-fit:cover;animation:zoom 8s ease-in-out infinite alternate}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+.ring{position:absolute;border:2px solid rgba(20,184,166,.55);border-radius:50%;animation:spin 14s linear infinite}
+.ring1{inset:-15px;transform:rotateX(68deg)}
+.ring2{inset:5px;border-color:rgba(214,199,168,.5);animation-duration:20s;animation-direction:reverse;transform:rotateY(65deg)}
+@keyframes spin{to{rotate:360deg}}
+.chip{position:absolute;background:rgba(15,23,42,.88);border:1px solid #14b8a6;padding:10px 18px;border-radius:16px;font-weight:900;transform:translateZ(110px);animation:bob 3.5s ease-in-out infinite}
+.chip1{top:35px;right:-25px}
+.chip2{bottom:55px;left:-30px;animation-delay:1.2s;color:#d6c7a8;border-color:#d6c7a8}
+.chip3{bottom:-8px;right:35px;animation-delay:2s}
+@keyframes bob{50%{transform:translateZ(110px) translateY(-14px)}}
+
+.marquee{background:#0f2a2a;border-block:1px solid #14b8a6;overflow:hidden;white-space:nowrap;padding:13px 0;font-weight:900;color:#5eead4}
+.marquee div{display:inline-block;animation:move 20s linear infinite}
+@keyframes move{to{transform:translateX(50%)}}
+
+section{max-width:1050px;margin:0 auto;padding:75px 22px}
+h2{text-align:center;font-size:38px;font-weight:900;margin-bottom:14px}
+h2 span{color:#14b8a6}
+.lead{text-align:center;color:#94a3b8;margin-bottom:40px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;perspective:1000px}
+.card{background:linear-gradient(160deg,#16213a,#101a2e);border:1px solid #263650;border-radius:22px;padding:30px;transition:.4s;transform-style:preserve-3d;opacity:0;translate:0 40px}
+.card.show{opacity:1;translate:0 0}
+.card:hover{border-color:#14b8a6;box-shadow:0 28px 50px rgba(0,0,0,.5)}
+.card .icon{font-size:42px;transform:translateZ(45px);display:block}
+.card h3{font-size:23px;font-weight:900;margin:14px 0 9px;transform:translateZ(35px)}
+.card p{color:#b6c2d4;line-height:1.9;transform:translateZ(25px)}
+.price{color:#d6c7a8;font-weight:900;font-size:20px;margin-top:14px}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.skill{background:#101a2e;border:1px solid #263650;border-radius:18px;padding:24px;text-align:center;font-weight:900;font-size:19px;transition:.35s;animation:bob2 4s ease-in-out infinite}
+.skill:nth-child(2n){animation-delay:1s}
+.skill:nth-child(3n){animation-delay:2s}
+@keyframes bob2{50%{transform:translateY(-9px)}}
+.skill:hover{border-color:#14b8a6;color:#5eead4}
+
+.contact{text-align:center;background:linear-gradient(140deg,#0f2a2a,#16213a);border:1px solid #14b8a6;border-radius:28px;padding:55px 25px;transition:.4s}
+.contact:hover{transform:scale(1.02);box-shadow:0 0 55px rgba(20,184,166,.25)}
+footer{text-align:center;padding:28px;color:#7c8aa0}
+@media(max-width:700px){h1{font-size:44px}.stage{width:300px;height:390px}.hero{gap:25px}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="orb orb1"></div><div class="orb orb2"></div>
+
+<div class="hero">
+  <div class="txt">
+    <span class="tag">CEO • Black Logic</span>
+    <h1>YOUSEF<br><span>SAID</span></h1>
+    <div class="job" id="typing"></div>
+    <p class="sub">أنا يوسف سعيد، الرئيس التنفيذي ومؤسس شركة Black Logic، ومطور مواقع للمحلات. بعملك موقع شيك وسريع، منتجاتك فيه بالصور والأسعار، وطلباتك توصلك واتساب جاهزة.</p>
+    <a class="btn" href="#work">شوف شغلي</a>
+    <a class="btn btn2" href="#contact">كلمني</a>
+  </div>
+
+  <div class="stage">
+    <div class="ring ring1"></div><div class="ring ring2"></div>
+    <div class="photo"><img src="me.jpg" alt="Yousef Said"></div>
+    <div class="chip chip1">HTML • CSS • JS</div>
+    <div class="chip chip2">CEO • Black Logic</div>
+    <div class="chip chip3">مواقع بالتقسيط</div>
+  </div>
+</div>
+
+<div class="marquee"><div>YOUSEF SAID ✦ CEO OF BLACK LOGIC ✦ مواقع محلات بالتقسيط ✦ 500 جنيه مقدم ✦ قسط من 300 جنيه ✦ YOUSEF SAID ✦ CEO OF BLACK LOGIC ✦ مواقع محلات بالتقسيط ✦ 500 جنيه مقدم ✦ قسط من 300 جنيه ✦&nbsp;</div></div>
+
+<section>
+  <h2>ليه تختار <span>Black Logic؟</span></h2>
+  <p class="lead">ثلاث أسباب تخليك تبدأ وانت مطمن</p>
+  <div class="grid">
+    <div class="card tilt"><span class="icon">👀</span><h3>جرب قبل ما تقرر</h3><p>هنبعتلك نموذج تجربه بنفسك وتشوف الموقع شغال قدامك قبل أي اتفاق.</p></div>
+    <div class="card tilt"><span class="icon">💳</span><h3>ادفع بالتقسيط</h3><p>أول نظام تقسيط لمواقع المحلات في مصر، تبدأ بمبلغ صغير وموقعك يشتغل من أول يوم.</p><p class="price">500 مقدم • قسط من 300</p></div>
+    <div class="card tilt"><span class="icon">🎛️</span><h3>منتجاتك في ايدك</h3><p>تضيف وتعدل منتجاتك وأسعارك بنفسك من لوحة تحكم سهلة، والطلبات توصلك واتساب.</p></div>
+  </div>
+</section>
+
+<section id="work">
+  <h2>أنا بعمل <span>ايه؟</span></h2>
+  <p class="lead">مواقع مصممة للموبايل أولا، لأن زبونك هناك</p>
+  <div class="grid">
+    <div class="card tilt"><span class="icon">🏪</span><h3>موقع محل</h3><p>منتجات بالصور والأسعار، وطلب واتساب جاهز بالاسم والعنوان ورقم الموبايل.</p></div>
+    <div class="card tilt"><span class="icon">👤</span><h3>موقع تعريفي</h3><p>صفحة احترافية تعرف الناس بيك وبشغلك وتبني ثقة من أول نظرة.</p></div>
+    <div class="card tilt"><span class="icon">🚀</span><h3>صفحة بيع</h3><p>صفحة واحدة مركزة لمنتج أو عرض، هدفها تحويل الزائر لطلب.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>مهاراتي</h2>
+  <p class="lead">كل حاجة هنا بتتحرك لوحدها</p>
+  <div class="skills">
+    <div class="skill">HTML</div><div class="skill">CSS</div><div class="skill">JavaScript</div>
+    <div class="skill">تصميم متجاوب</div><div class="skill">حركات 3D</div><div class="skill">واجهات عربية</div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact">
+    <h2>عندك محل وعايز تبيع أونلاين؟</h2>
+    <p class="lead">ابعتلنا رسالة وهنبعتلك نموذج تجربه بنفسك</p>
+    <a class="btn" href="https://www.facebook.com/100039634112149">كلمني على فيسبوك</a>
+    <a class="btn btn2" href="https://www.instagram.com/yosefsaid.1">انستجرام</a>
+  </div>
+</section>
+
+<footer>© 2027 YOUSEF SAID • CEO of Black Logic</footer>
+
+<script>
+let words=["CEO شركة Black Logic","مطور مواقع للمحلات","بعمل موقعك بالتقسيط"],w=0,i=0,del=false;
+function type(){let word=words[w];document.getElementById('typing').innerText=word.slice(0,i);
+ if(!del){i++;if(i>word.length){del=true;setTimeout(type,1300);return}}
+ else{i--;if(i==0){del=false;w=(w+1)%words.length}}
+ setTimeout(type,del?38:75)} type();
+
+document.querySelectorAll('.tilt').forEach(c=>{
+ c.addEventListener('mousemove',e=>{let r=c.getBoundingClientRect();
+  let x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  c.style.transform=`rotateY(${x*16}deg) rotateX(${-y*14}deg) translateY(-8px)`});
+ c.addEventListener('mouseleave',()=>c.style.transform='');
+});
+
+let io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}));
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+</script>
+</body>
+</html>
