@@ -75,6 +75,14 @@ h2 span{color:#14b8a6}
 .contact{text-align:center;background:linear-gradient(140deg,#0f2a2a,#16213a);border:1px solid #14b8a6;border-radius:28px;padding:55px 25px;transition:.4s}
 .contact:hover{transform:scale(1.02);box-shadow:0 0 55px rgba(20,184,166,.25)}
 footer{text-align:center;padding:28px;color:#7c8aa0}
+ .photos{overflow:hidden;padding:45px 0 10px}
+.photos h2{margin-bottom:28px}
+.track{display:flex;gap:18px;width:max-content;animation:slide 22s linear infinite}
+.track img{width:230px;height:290px;object-fit:cover;border-radius:20px;border:2px solid #263650;transition:.4s}
+.track img:nth-child(odd){transform:rotate(-3deg) translateY(10px)}
+.track img:nth-child(even){transform:rotate(3deg)}
+.track img:hover{transform:scale(1.06) rotate(0);border-color:#14b8a6}
+@keyframes slide{to{transform:translateX(50%)}}
 @media(max-width:700px){
  .hero{flex-direction:row;flex-wrap:nowrap;min-height:auto;padding:42px 14px 50px;gap:14px}
  .stage{order:0;width:44vw;height:84vw;max-height:400px;flex-shrink:0}
@@ -116,7 +124,13 @@ footer{text-align:center;padding:28px;color:#7c8aa0}
 </div>
 
 <div class="marquee"><div>YOUSEF SAID ✦ CEO OF BLACK LOGIC ✦ مواقع محلات بالتقسيط ✦ 500 جنيه مقدم ✦ قسط من 300 جنيه ✦ YOUSEF SAID ✦ CEO OF BLACK LOGIC ✦ مواقع محلات بالتقسيط ✦ 500 جنيه مقدم ✦ قسط من 300 جنيه ✦&nbsp;</div></div>
-
+<div class="photos">
+  <h2>صور <span>يوسف</span></h2>
+  <div class="track">
+    <img src="me.jpg"><img src="me2.jpg"><img src="me3.jpg"><img src="me4.jpg">
+    <img src="me.jpg"><img src="me2.jpg"><img src="me3.jpg"><img src="me4.jpg">
+  </div>
+</div>
 <section>
   <h2>ليه تختار <span>Black Logic؟</span></h2>
   <p class="lead">ثلاث أسباب تخليك تبدأ وانت مطمن</p>
